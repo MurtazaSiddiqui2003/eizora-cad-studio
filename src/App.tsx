@@ -78,7 +78,14 @@ export default function App() {
   const exportSTL = () => {
     if (!meshRef.current) return
     const exporter = new STLExporter()
-    downloadText(projectName.toLowerCase().replace(/\s+/g, '-') + '.stl', exporter.parse(meshRef.current, { binary: true }) as unknown as string, 'model/stl')
+    meshRef.current.updateMatrixWorld(true)
+    const data = exporter.parse(meshRef.current, { binary: true })
+    const url = URL.createObjectURL(new Blob([data], { type: 'model/stl' }))
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = projectName.toLowerCase().replace(/\\s+/g, '-') + '.stl'
+    anchor.click()
+    URL.revokeObjectURL(url)
   }
   const saveProject = () => {
     localStorage.setItem('eizora-cad-project', JSON.stringify({ projectName, units, part }))
