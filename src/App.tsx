@@ -14,12 +14,6 @@ function makeGeometry(part: Part): THREE.BufferGeometry {
   return new THREE.BoxGeometry(part.width, part.height, part.depth)
 }
 
-function downloadText(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click()
-  URL.revokeObjectURL(url)
-}
-
 export default function App() {
   const mountRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<THREE.Scene | null>(null)
